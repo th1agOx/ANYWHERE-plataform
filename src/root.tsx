@@ -7,8 +7,10 @@ import { ProtectedRoute } from "./components/ProtectRoute";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
 import ProductsPage from "./pages/ProductsPage";
-import CheckoitPage from "./pages/CheckoutPage";
 import MyEnrollmentsPage from "./pages/MyEnrollments";
+import ProfilePage from "./pages/ProfilePage";
+
+// Checkout from cackto.pay
 
 const theme = {
   colors: {
@@ -18,8 +20,9 @@ const theme = {
     text: '#111827',
     background: '#F9FAFB',
   },
-  spacing: (value: number) => `${value * 0.5}rem `,  
+  spacing: (value: number) => `${value * 0.5}rem `,
 };
+
 
 export default function App() {
   return (
@@ -35,9 +38,9 @@ export default function App() {
             {/* Rotas protegidas */}
             <Route element={<ProtectedRoute />} >
               <Route path="/products" element={<ProductsPage />} />
-              <Route path="/minha-conta" element={<h2>Minha Conta</h2>} />
-              {/* <Route path="/my-enrollments" element={<MyEnrollmentsPage />} /> */}
-              <Route path="/checkout" element={<CheckoitPage />} />
+              <Route path="/my-enrollments" element={<MyEnrollmentsPage />} />
+              <Route path='/profile' element={< ProfilePage/>} />
+              {/* <Route path="/checkout" element={<CheckoutPage />} /> */}
               <Route path="checkout/success" element={<h2>Checkout Successful!</h2>} />
             </Route>
 

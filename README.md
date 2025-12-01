@@ -1,73 +1,125 @@
-# React + TypeScript + Vite
+ANYWHERE-CURSOS -> Platform (High-Ticket Marketplace)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Bem-vindo ao repositório da EvolveTech, uma plataforma moderna de marketplace para infoprodutos "High-Ticket", com foco em experiência do usuário (UX), segurança e entrega de conteúdo via streaming.
 
-Currently, two official plugins are available:
+🚀 Sobre o Projeto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Este projeto foi desenvolvido para resolver a lacuna entre a venda de cursos premium e a entrega da experiência de aprendizado. Diferente de áreas de membros genéricas, a EvolveTech foca em:
 
-## React Compiler
+UX Imersiva: Design limpo e responsivo inspirado em plataformas DeFi (Aave).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Segurança Robusta: Integração nativa com RLS (Row Level Security) para proteção de conteúdo.
 
-## Expanding the ESLint configuration
+Performance: Arquitetura Single Page Application (SPA) desacoplada.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+🛠️ Tech Stack (Tecnologias)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+A arquitetura foi escolhida para garantir escalabilidade, segurança e velocidade de desenvolvimento.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Front-end
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+React (Vite): Core da aplicação, garantindo performance e build rápido.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+TypeScript: Tipagem estática para segurança de código e manutenibilidade.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Styled-Components: Estilização modular (CSS-in-JS), permitindo temas dinâmicos e componentes isolados.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+React Router Dom: Gerenciamento de rotas (Públicas vs Privadas).
+
+Back-end & BaaS (Backend as a Service)
+
+Supabase:
+
+PostgreSQL: Banco de dados relacional robusto.
+
+Auth: Gerenciamento de usuários e sessões.
+
+Storage: Armazenamento de avatares e assets estáticos.
+
+RLS (Row Level Security): Camada de segurança que filtra dados diretamente no banco, impedindo acesso não autorizado às aulas.
+
+Streaming & Integrações
+
+Vimeo (oEmbed + Player): Hospedagem e streaming seguro dos vídeos (com restrição de domínio).
+
+CacktoPay (Gateway): Processamento de pagamentos e webhooks para liberação automática de matrícula.
+
+⚙️ Arquitetura e Fluxo de Dados
+
+1. Segurança de Conteúdo (The Gatekeeper Pattern)
+
+O acesso às aulas não é protegido apenas pelo Front-end. Utilizamos políticas de RLS no PostgreSQL:
+
+CREATE POLICY "Users can view lessons IF enrolled" ON public.lesson
+FOR SELECT USING (
+  EXISTS (
+    SELECT 1 FROM public.enrollment e
+    WHERE e.user_id = auth.uid() AND e.product_id = public.lesson.product_id
+  )
+);
+
+
+Isso garante que, mesmo que alguém tente chamar a API manualmente, o banco retornará vazio se o usuário não tiver comprado o curso.
+
+2. Fluxo de Compra (Checkout)
+
+Usuário seleciona produto na Vitrine (ProductsPage).
+
+Checkout realizado via Gateway (CacktoPay).
+
+Webhook do Gateway aciona o Supabase.
+
+Registro criado na tabela enrollment.
+
+Acesso liberado instantaneamente na LessonPage.
+
+📦 Instalação e Setup
+
+Pré-requisitos
+
+Node.js (v18+)
+
+Conta no Supabase
+
+Conta no Vimeo (para hosting dos vídeos)
+
+Passo a Passo
+
+Clone o repositório:
+
+git clone [https://github.com/seu-usuario/evolvetech-platform.git](https://github.com/seu-usuario/evolvetech-platform.git)
+cd evolvetech-platform
+
+
+Instale as dependências:
+
+npm install
+# Instale ícones essenciais
+npm install react-icons styled-components react-router-dom @supabase/supabase-js
+
+
+Configuração de Variáveis de Ambiente:
+Crie um arquivo .env na raiz:
+
+VITE_SUPABASE_URL=sua_url_do_supabase
+VITE_SUPABASE_ANON_KEY=sua_chave_anonima
+
+
+Rodar localmente:
+
+npm run dev
+
+
+🚀 Deploy (Produção)
+
+Este projeto está otimizado para deploy na Vercel ou Netlify.
+
+Conecte seu repositório GitHub à Vercel.
+
+Adicione as variáveis de ambiente (VITE_SUPABASE_URL, etc.) no painel da Vercel.
+
+Configure o domínio customizado (via Registro.br) apontando os DNS para a Vercel.
+
+📄 Licença
+
+Desenvolvido como solução proprietária. Todos os direitos reservados.

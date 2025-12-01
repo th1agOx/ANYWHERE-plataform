@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { styled } from "styled-components";
+import { SocialProofCarousel } from "../components/SocialProofCarousel";
 
 const Container = styled.div`
   font-family: 'Poppins', sans-serif;
@@ -151,7 +152,7 @@ export default function HomePage() {
     <Container>
       <Header>
         <Nav>
-          <Logo>EvolveTech</Logo>
+          <Logo>ANYWhere</Logo>
 
           <NavActions>
             <NavLink to="/products">
@@ -171,6 +172,8 @@ export default function HomePage() {
             Cursos e mentorias desenvolvidos para impulsionar sua evolução na era da inteligência artificial
           </HeroSubtitle>
         </HeroSection>
+
+        <SocialProofCarousel />
 
         <WelcomeContainer>
           <WelcomeText>
@@ -198,7 +201,7 @@ export default function HomePage() {
 
       <Footer>
         <FooterContent>
-          <p>&copy; 2025 EvolveTech. Todos os direitos reservados.</p>
+          <p>&copy; 2025 AnyWhere. Todos os direitos reservados.</p>
         </FooterContent>
       </Footer>
     </Container>

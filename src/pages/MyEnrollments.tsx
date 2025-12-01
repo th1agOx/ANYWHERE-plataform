@@ -4,7 +4,6 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
 
-// Interface para os dados que esperamos
 interface Enrollment {
   id: number;
   product: {
@@ -14,7 +13,6 @@ interface Enrollment {
   };
 }
 
-// Layout da Página
 const PageContainer = styled.div`
   max-width: 1000px;
   margin: 2rem auto;
@@ -63,7 +61,6 @@ const SectionTitle = styled.h2`
   margin: 0 0 1.5rem 0;
 `;
 
-// --- Mock do Gráfico "GitHub" ---
 const ProgressGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(26, 1fr); /* 26 colunas para ~6 meses */
@@ -86,7 +83,6 @@ const ProgressDay = styled.div<{ $level: number }>`
   }};
   border-radius: 2px;
 `;
-// --- Fim do Gráfico ---
 
 const CourseList = styled.div`
   display: flex;
@@ -128,12 +124,12 @@ export default function MyEnrollmentsPage() {
 
       try {
         setLoading(true);
-        // Query que "junta" as matrículas com os produtos
+        
         const { data, error } = await supabase
-          .from('enrollments')
+          .from('enrollment')
           .select(`
             id,
-            product:products ( id, title, description )
+            product:product_id ( id, title, description )
           `)
           .eq('user_id', user.id);
 
@@ -152,7 +148,6 @@ export default function MyEnrollmentsPage() {
     fetchEnrollments();
   }, [user]);
 
-  // Mock de dados para o gráfico de progresso
   const mockProgress = Array.from({ length: 7 * 26 }).map(() => Math.floor(Math.random() * 5));
 
   return (

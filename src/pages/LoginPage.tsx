@@ -102,6 +102,7 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [isSignUp, setIsSignUp] = useState(false); // Alterna entre Login e Cadastro
+  const [fullName, setFullName] = useState(''); // Apenas para cadastro
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');

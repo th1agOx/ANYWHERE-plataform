@@ -2,7 +2,6 @@ import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import styled from 'styled-components';
 
-// Um spinner simples para o estado de carregamento
 const LoadingContainer = styled.div`
   height: 100vh;
   display: flex;
