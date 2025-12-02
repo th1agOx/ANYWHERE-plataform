@@ -6,7 +6,7 @@ Bem-vindo ao repositório da EvolveTech, uma plataforma moderna de marketplace p
 
 Este projeto foi desenvolvido para resolver a lacuna entre a venda de cursos premium e a entrega da experiência de aprendizado. Diferente de áreas de membros genéricas, a EvolveTech foca em:
 
-UX Imersiva: Design limpo e responsivo inspirado em plataformas DeFi (Aave).
+UX Imersiva: Design limpo e responsivo inspirado em plataformas.
 
 Segurança Robusta: Integração nativa com RLS (Row Level Security) para proteção de conteúdo.
 
