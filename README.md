@@ -1,55 +1,57 @@
-##ANYWHERE-CURSOS -> Platform Fake Plataform - for portfolio purposes 
+# 📚 Anywhere — Plataforma de Cursos (Projeto de Portfólio)
 
-Bem-vindo ao repositório da EvolveTech, uma plataforma moderna de marketplace para infoprodutos "High-Ticket", com foco em experiência do usuário (UX), segurança e entrega de conteúdo via streaming.
+> **Case study pessoal** desenvolvido para demonstrar arquitetura, boas práticas de segurança e integração de serviços em uma plataforma de marketplace de infoprodutos. Não é um produto em produção nem uma empresa real — todo o cenário de negócio (marca, fluxo de vendas, gateway de pagamento) foi construído como simulação para fins de estudo e portfólio.
 
-#🚀 Sobre o Projeto
+![React](https://img.shields.io/badge/React-Vite-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?logo=supabase&logoColor=white)
+![Status](https://img.shields.io/badge/status-portfólio-blue)
 
-Este projeto foi desenvolvido para resolver a lacuna entre a venda de cursos premium e a entrega da experiência de aprendizado. Diferente de áreas de membros genéricas, a EvolveTech foca em:
+---
 
-UX Imersiva: Design limpo e responsivo inspirado em plataformas.
+## 🚀 Sobre o Projeto
 
-Segurança Robusta: Integração nativa com RLS (Row Level Security) para proteção de conteúdo.
+O **Anywhere** é um projeto pessoal criado para explorar a experiência completa de uma plataforma de venda e entrega de infoprodutos "high-ticket" — do checkout à liberação de conteúdo protegido.
 
-Performance: Arquitetura Single Page Application (SPA) desacoplada.
+O objetivo não foi apenas montar uma área de membros genérica, mas simular os desafios reais desse tipo de produto:
 
-#🛠️ Tech Stack (Tecnologias)
+- **UX imersiva** — design limpo e responsivo, inspirado em plataformas de streaming.
+- **Segurança de conteúdo** — controle de acesso a nível de banco de dados, não apenas no front-end.
+- **Arquitetura desacoplada** — SPA consumindo um BaaS (Backend as a Service), simulando um cenário de produção real.
 
-A arquitetura foi escolhida para garantir escalabilidade, segurança e velocidade de desenvolvimento.
+## 🛠️ Stack Utilizada
 
-#Front-end
+### Front-end
+| Tecnologia | Uso |
+|---|---|
+| React (Vite) | Core da aplicação, build rápido e performático |
+| TypeScript | Tipagem estática para segurança e manutenibilidade |
+| Styled-Components | Estilização modular (CSS-in-JS), temas e componentes isolados |
+| React Router Dom | Gerenciamento de rotas públicas e privadas |
 
-React (Vite): Core da aplicação, garantindo performance e build rápido.
+### Back-end & BaaS
+| Serviço | Uso |
+|---|---|
+| Supabase (PostgreSQL) | Banco de dados relacional |
+| Supabase Auth | Gerenciamento de usuários e sessões |
+| Supabase Storage | Armazenamento de avatares e assets estáticos |
+| RLS (Row Level Security) | Camada de segurança que filtra dados diretamente no banco |
 
-TypeScript: Tipagem estática para segurança de código e manutenibilidade.
+### Streaming & Integrações (simuladas)
+| Serviço | Uso |
+|---|---|
+| Vimeo (oEmbed + Player) | Hospedagem e streaming de vídeo com restrição de domínio |
+| Gateway de pagamento | Exemplo de integração de checkout via webhook para liberação de matrícula |
 
-Styled-Components: Estilização modular (CSS-in-JS), permitindo temas dinâmicos e componentes isolados.
+> As integrações de pagamento e streaming acima foram implementadas como **exemplo de arquitetura de integração**, sem processamento real de transações ou hospedagem de conteúdo pago.
 
-React Router Dom: Gerenciamento de rotas (Públicas vs Privadas).
+## ⚙️ Arquitetura e Fluxo de Dados
 
-#Back-end & BaaS (Backend as a Service)
+### 1. Segurança de Conteúdo (Gatekeeper Pattern)
 
-Supabase:
+O acesso às aulas não depende apenas do front-end. As políticas de **RLS** no PostgreSQL garantem o controle diretamente no banco:
 
-PostgreSQL: Banco de dados relacional robusto.
-
-Auth: Gerenciamento de usuários e sessões.
-
-Storage: Armazenamento de avatares e assets estáticos.
-
-RLS (Row Level Security): Camada de segurança que filtra dados diretamente no banco, impedindo acesso não autorizado às aulas.
-
-Streaming & Integrações
-
-Vimeo (oEmbed + Player): Hospedagem e streaming seguro dos vídeos (com restrição de domínio).
-
-CacktoPay (Gateway): Processamento de pagamentos e webhooks para liberação automática de matrícula.
-
-#⚙️ Arquitetura e Fluxo de Dados
-
-1. Segurança de Conteúdo (The Gatekeeper Pattern)
-
-O acesso às aulas não é protegido apenas pelo Front-end. Utilizamos políticas de RLS no PostgreSQL:
-
+```sql
 CREATE POLICY "Users can view lessons IF enrolled" ON public.lesson
 FOR SELECT USING (
   EXISTS (
@@ -57,69 +59,61 @@ FOR SELECT USING (
     WHERE e.user_id = auth.uid() AND e.product_id = public.lesson.product_id
   )
 );
+```
 
+Mesmo que alguém tente chamar a API diretamente, o banco retorna vazio caso o usuário não tenha matrícula ativa.
 
-Isso garante que, mesmo que alguém tente chamar a API manualmente, o banco retornará vazio se o usuário não tiver comprado o curso.
+### 2. Fluxo de Compra (Checkout)
 
-2. Fluxo de Compra (Checkout)
+1. Usuário seleciona o produto na vitrine (`ProductsPage`).
+2. Checkout simulado via gateway de pagamento.
+3. Webhook do gateway aciona o Supabase.
+4. Registro criado na tabela `enrollment`.
+5. Acesso liberado instantaneamente na `LessonPage`.
 
-Usuário seleciona produto na Vitrine (ProductsPage).
+## 📦 Instalação e Setup
 
-Checkout realizado via Gateway (CacktoPay).
+### Pré-requisitos
 
-Webhook do Gateway aciona o Supabase.
+- Node.js (v18+)
+- Conta no Supabase (para rodar o back-end)
+- Conta no Vimeo (opcional, para testar o player de vídeo)
 
-Registro criado na tabela enrollment.
+### Passo a passo
 
-Acesso liberado instantaneamente na LessonPage.
+```bash
+# Clone o repositório
+git clone https://github.com/th1agOx/ANYWHERE-plataform.git
+cd ANYWHERE-plataform
 
-#📦 Instalação e Setup
-
-Pré-requisitos
-
-Node.js (v18+)
-
-Conta no Supabase
-
-Conta no Vimeo (para hosting dos vídeos)
-
-Passo a Passo
-
-Clone o repositório:
-
-git clone [https://github.com/seu-usuario/evolvetech-platform.git](https://github.com/seu-usuario/evolvetech-platform.git)
-cd evolvetech-platform
-
-
-#Instale as dependências:
-
+# Instale as dependências
 npm install
-Instale ícones essenciais
+
+# Instale as dependências específicas do projeto
 npm install react-icons styled-components react-router-dom @supabase/supabase-js
+```
 
+Crie um arquivo `.env` na raiz do projeto:
 
-Configuração de Variáveis de Ambiente:
-Crie um arquivo .env na raiz:
-
+```env
 VITE_SUPABASE_URL=sua_url_do_supabase
 VITE_SUPABASE_ANON_KEY=sua_chave_anonima
+```
 
+Rode o projeto localmente:
 
-Rodar localmente:
-
+```bash
 npm run dev
+```
 
+## 🚀 Deploy
 
-#🚀 Deploy (Produção)
+O projeto está preparado para deploy em plataformas como **Vercel** ou **Netlify**:
 
-Este projeto está otimizado para deploy na Vercel ou Netlify.
+1. Conecte o repositório GitHub à plataforma escolhida.
+2. Configure as variáveis de ambiente (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`) no painel do serviço.
+3. Publique o build gerado pelo Vite.
 
-Conecte seu repositório GitHub à Vercel.
+## 📄 Licença
 
-Adicione as variáveis de ambiente (VITE_SUPABASE_URL, etc.) no painel da Vercel.
-
-Configure o domínio customizado (via Registro.br) apontando os DNS para a Vercel.
-
-📄 Licença
-
-Desenvolvido como solução proprietária. Todos os direitos reservados.
+Projeto desenvolvido para fins de **estudo e portfólio pessoal**. Sinta-se à vontade para explorar o código como referência de arquitetura.
