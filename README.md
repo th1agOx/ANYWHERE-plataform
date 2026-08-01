@@ -1,8 +1,8 @@
-ANYWHERE-CURSOS -> Platform (High-Ticket Marketplace)
+##ANYWHERE-CURSOS -> Platform Fake Plataform - for portfolio purposes 
 
 Bem-vindo ao repositório da EvolveTech, uma plataforma moderna de marketplace para infoprodutos "High-Ticket", com foco em experiência do usuário (UX), segurança e entrega de conteúdo via streaming.
 
-🚀 Sobre o Projeto
+#🚀 Sobre o Projeto
 
 Este projeto foi desenvolvido para resolver a lacuna entre a venda de cursos premium e a entrega da experiência de aprendizado. Diferente de áreas de membros genéricas, a EvolveTech foca em:
 
@@ -12,11 +12,11 @@ Segurança Robusta: Integração nativa com RLS (Row Level Security) para prote�
 
 Performance: Arquitetura Single Page Application (SPA) desacoplada.
 
-🛠️ Tech Stack (Tecnologias)
+#🛠️ Tech Stack (Tecnologias)
 
 A arquitetura foi escolhida para garantir escalabilidade, segurança e velocidade de desenvolvimento.
 
-Front-end
+#Front-end
 
 React (Vite): Core da aplicação, garantindo performance e build rápido.
 
@@ -26,7 +26,7 @@ Styled-Components: Estilização modular (CSS-in-JS), permitindo temas dinâmico
 
 React Router Dom: Gerenciamento de rotas (Públicas vs Privadas).
 
-Back-end & BaaS (Backend as a Service)
+#Back-end & BaaS (Backend as a Service)
 
 Supabase:
 
@@ -44,7 +44,7 @@ Vimeo (oEmbed + Player): Hospedagem e streaming seguro dos vídeos (com restriç
 
 CacktoPay (Gateway): Processamento de pagamentos e webhooks para liberação automática de matrícula.
 
-⚙️ Arquitetura e Fluxo de Dados
+#⚙️ Arquitetura e Fluxo de Dados
 
 1. Segurança de Conteúdo (The Gatekeeper Pattern)
 
@@ -73,7 +73,7 @@ Registro criado na tabela enrollment.
 
 Acesso liberado instantaneamente na LessonPage.
 
-📦 Instalação e Setup
+#📦 Instalação e Setup
 
 Pré-requisitos
 
@@ -91,10 +91,10 @@ git clone [https://github.com/seu-usuario/evolvetech-platform.git](https://githu
 cd evolvetech-platform
 
 
-Instale as dependências:
+#Instale as dependências:
 
 npm install
-# Instale ícones essenciais
+Instale ícones essenciais
 npm install react-icons styled-components react-router-dom @supabase/supabase-js
 
 
@@ -110,7 +110,7 @@ Rodar localmente:
 npm run dev
 
 
-🚀 Deploy (Produção)
+#🚀 Deploy (Produção)
 
 Este projeto está otimizado para deploy na Vercel ou Netlify.
 
