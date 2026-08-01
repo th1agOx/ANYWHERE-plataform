@@ -1,4 +1,4 @@
-# 📚 Anywhere — Plataforma de Cursos (Projeto de Portfólio)
+# Anywhere — Plataforma de Cursos (Projeto de Portfólio)
 
 > **Case study pessoal** desenvolvido para demonstrar arquitetura, boas práticas de segurança e integração de serviços em uma plataforma de marketplace de infoprodutos. Não é um produto em produção nem uma empresa real — todo o cenário de negócio (marca, fluxo de vendas, gateway de pagamento) foi construído como simulação para fins de estudo e portfólio.
 
